@@ -10,15 +10,13 @@ let headerWidthAnimation;
 
 function updateStickyHeader() {
   headerScrollFrame = 0;
-  const { top, height } = headerSlot.getBoundingClientRect();
+  const { top } = headerSlot.getBoundingClientRect();
   const inset = parseFloat(getComputedStyle(siteHeader).getPropertyValue('--sticky-header-inset'));
   const sticky = top <= inset;
   if (sticky === siteHeader.classList.contains('is-sticky')) return;
 
   const startWidth = siteHeader.getBoundingClientRect().width;
   headerWidthAnimation?.cancel();
-  // Reserve the navbar's original space when it leaves the hero's grid.
-  headerSlot.style.blockSize = sticky ? `${height}px` : '';
   siteHeader.classList.toggle('is-sticky', sticky);
 
   if (reducedMotion.matches || typeof siteHeader.animate !== 'function') return;
@@ -51,21 +49,19 @@ updateStickyHeader();
 window.addEventListener('scroll', scheduleStickyHeader, { passive: true });
 window.addEventListener('resize', () => {
   headerWidthAnimation?.cancel();
-  if (siteHeader.classList.contains('is-sticky') && (nav.hidden || !mobileLayout.matches)) {
-    headerSlot.style.blockSize = `${siteHeader.getBoundingClientRect().height}px`;
-  }
   scheduleStickyHeader();
 });
 reducedMotion.addEventListener('change', event => {
   if (event.matches) headerWidthAnimation?.cancel();
 });
 mobileLayout.addEventListener('change', () => {
-  const focusedNav = nav.contains(document.activeElement);
+  const focusedHeader = siteHeader.contains(document.activeElement);
+  const focusedMobileNav = nav.contains(document.activeElement);
   const focusedButton = document.activeElement === menuButton;
   closeGroups();
   setMenu(false);
-  if (mobileLayout.matches && focusedNav) menuButton.focus();
-  if (!mobileLayout.matches && focusedButton) nav.querySelector('a').focus();
+  if (mobileLayout.matches && focusedHeader && !document.activeElement.getClientRects().length) menuButton.focus();
+  if (!mobileLayout.matches && (focusedButton || focusedMobileNav)) nav.querySelector('summary').focus();
 });
 
 menuButton.addEventListener('click', () => {
@@ -74,8 +70,8 @@ menuButton.addEventListener('click', () => {
   setMenu(!isOpen);
 });
 
-nav.addEventListener('click', event => {
-  const summary = event.target.closest('summary');
+siteHeader.addEventListener('click', event => {
+  const summary = event.target.closest('.nav-group > summary');
   if (summary) closeGroups(summary.parentElement);
 
   const link = event.target.closest('a');
@@ -107,7 +103,14 @@ document.addEventListener('keydown', event => {
 });
 
 document.addEventListener('click', event => {
-  if (!nav.contains(event.target)) closeGroups();
+  if (!siteHeader.contains(event.target)) {
+    const focusedMenu = nav.contains(document.activeElement);
+    closeGroups();
+    if (mobileLayout.matches && !nav.hidden) {
+      setMenu(false);
+      if (focusedMenu) menuButton.focus({ preventScroll: true });
+    }
+  }
 });
 
 const heroVideo = document.querySelector('.hero-video');
@@ -152,144 +155,16 @@ updateHeroVideo();
 const pestField = document.querySelector('#pest');
 let suggestedPest = '';
 pestField.addEventListener('change', () => { suggestedPest = ''; });
-document.querySelector('#services').addEventListener('click', event => {
-  const link = event.target.closest('[data-pest]');
-  if (link && (!pestField.value || pestField.value === suggestedPest)) {
-    suggestedPest = link.dataset.pest;
-    pestField.value = suggestedPest;
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-pest][href="#contact"]');
+  if (!link || (pestField.value && pestField.value !== suggestedPest)) return;
+
+  const option = [...pestField.options].find(item => item.value === link.dataset.pest);
+  if (option) {
+    pestField.value = option.value;
+    suggestedPest = option.value;
   }
 });
-
-const serviceMarquee = document.querySelector('.service-marquee');
-const serviceTrack = serviceMarquee.querySelector('.service-marquee-track');
-const serviceList = serviceMarquee.querySelector('.service-cards');
-const serviceCopy = serviceList.cloneNode(true);
-serviceCopy.hidden = true;
-serviceCopy.setAttribute('aria-hidden', 'true');
-serviceCopy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
-serviceCopy.addEventListener('mousedown', event => {
-  if (event.button === 0) event.preventDefault();
-});
-serviceList.after(serviceCopy);
-
-let marqueeTouchPaused = false;
-let marqueeTouchTimer = 0;
-let marqueeHovered = false;
-let marqueeFocused = false;
-let marqueeVisible = !('IntersectionObserver' in window);
-let marqueeFrame = 0;
-let previousFrame = null;
-let marqueeOffset = 0;
-let marqueeCycle = 0;
-
-function renderMarquee() {
-  serviceTrack.style.transform = `translate3d(${-marqueeOffset}px, 0, 0)`;
-}
-
-function advanceMarquee(time) {
-  if (previousFrame !== null) {
-    const elapsed = Math.min(time - previousFrame, 50);
-    marqueeOffset = (marqueeOffset + elapsed * .045) % marqueeCycle;
-    renderMarquee();
-  }
-  previousFrame = time;
-  marqueeFrame = requestAnimationFrame(advanceMarquee);
-}
-
-function updateMarquee() {
-  const playing = marqueeVisible && !reducedMotion.matches && marqueeCycle > 0
-    && !marqueeTouchPaused && !marqueeHovered && !marqueeFocused;
-  if (playing && !marqueeFrame) {
-    marqueeOffset = serviceMarquee.scrollLeft % marqueeCycle;
-    serviceMarquee.scrollLeft = 0;
-    renderMarquee();
-    marqueeFrame = requestAnimationFrame(advanceMarquee);
-  } else if (!playing && marqueeFrame) {
-    cancelAnimationFrame(marqueeFrame);
-    marqueeFrame = 0;
-    previousFrame = null;
-    // Put the stationary track back at the same position for swipe and keyboard scrolling.
-    serviceTrack.style.removeProperty('transform');
-    serviceMarquee.scrollLeft = marqueeOffset;
-  }
-}
-
-function measureMarquee() {
-  marqueeCycle = serviceCopy.hidden ? 0 : serviceCopy.getBoundingClientRect().left - serviceList.getBoundingClientRect().left;
-  updateMarquee();
-}
-
-function updateMarqueeMotion() {
-  serviceCopy.hidden = reducedMotion.matches;
-  measureMarquee();
-}
-
-function resumeMarqueeAfterTouch() {
-  clearTimeout(marqueeTouchTimer);
-  marqueeTouchTimer = setTimeout(() => {
-    marqueeTouchTimer = 0;
-    marqueeTouchPaused = false;
-    updateMarquee();
-  }, 500);
-}
-
-serviceMarquee.addEventListener('pointerenter', event => {
-  marqueeHovered = event.pointerType !== 'touch';
-  updateMarquee();
-});
-serviceMarquee.addEventListener('pointerleave', () => {
-  marqueeHovered = false;
-  updateMarquee();
-});
-serviceMarquee.addEventListener('touchstart', () => {
-  clearTimeout(marqueeTouchTimer);
-  marqueeTouchTimer = 0;
-  marqueeTouchPaused = true;
-  updateMarquee();
-}, { passive: true });
-for (const event of ['touchend', 'touchcancel']) {
-  serviceMarquee.addEventListener(event, e => {
-    if (!e.targetTouches.length) resumeMarqueeAfterTouch();
-  }, { passive: true });
-}
-serviceMarquee.addEventListener('scroll', () => {
-  if (marqueeTouchTimer) resumeMarqueeAfterTouch();
-}, { passive: true });
-serviceMarquee.addEventListener('focusin', event => {
-  marqueeFocused = true;
-  updateMarquee();
-  if (event.target.matches(':focus-visible')) event.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-});
-serviceMarquee.addEventListener('focusout', event => {
-  marqueeFocused = serviceMarquee.contains(event.relatedTarget);
-  updateMarquee();
-});
-window.addEventListener('resize', measureMarquee);
-reducedMotion.addEventListener('change', updateMarqueeMotion);
-if ('IntersectionObserver' in window) {
-  const marqueeObserver = new IntersectionObserver(([entry]) => {
-    marqueeVisible = entry.isIntersecting;
-    updateMarquee();
-  });
-  marqueeObserver.observe(serviceMarquee);
-}
-updateMarqueeMotion();
-
-const reviewControls = document.querySelector('.review-controls');
-const reviewButtons = [...reviewControls.querySelectorAll('button')];
-const testimonials = reviewButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
-
-reviewControls.addEventListener('click', event => {
-  const selectedIndex = reviewButtons.indexOf(event.target);
-  if (selectedIndex === -1) return;
-
-  reviewButtons.forEach((button, index) => {
-    const selected = index === selectedIndex;
-    button.setAttribute('aria-pressed', String(selected));
-    testimonials[index].hidden = !selected;
-  });
-});
-reviewControls.hidden = false;
 
 const requiredTextFields = document.querySelectorAll('.contact-form input[required]:not([type])');
 requiredTextFields.forEach(field => {
@@ -305,13 +180,40 @@ phone.addEventListener('input', () => {
   phone.setCustomValidity(phone.value && digits.length < 7 ? 'Enter a phone number with at least seven digits.' : '');
 });
 
+const inspectionDate = document.querySelector('#inspection-date');
+const businessDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+});
+
+function updateInspectionDateMinimum() {
+  const parts = Object.fromEntries(businessDate.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+  inspectionDate.min = parts.year + '-' + parts.month + '-' + parts.day;
+}
+
+updateInspectionDateMinimum();
+window.addEventListener('pageshow', updateInspectionDateMinimum);
+inspectionDate.addEventListener('focus', updateInspectionDateMinimum);
+inspectionDate.addEventListener('input', updateInspectionDateMinimum);
+inspectionDate.form.addEventListener('submit', event => {
+  updateInspectionDateMinimum();
+  if (!inspectionDate.reportValidity()) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, { capture: true });
+
 // Netlify removes data-netlify when it successfully detects the static form.
 document.querySelectorAll('form[data-netlify]').forEach(form => {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const status = form.querySelector('.form-status');
     status.hidden = false;
-    status.textContent = 'Form submission is unavailable on this preview. For service, call (781) 333-1998.';
+    status.textContent = form.name === 'service-request'
+      ? 'Online requests are currently unavailable. Please call (781) 333-1998 for service.'
+      : 'Newsletter signup is currently unavailable.';
   });
 });
 
