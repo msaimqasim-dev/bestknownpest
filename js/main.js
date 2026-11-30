@@ -212,7 +212,7 @@ document.querySelectorAll('form[data-netlify]').forEach(form => {
     const status = form.querySelector('.form-status');
     status.hidden = false;
     status.textContent = form.name === 'service-request'
-      ? 'Online requests are currently unavailable. Please call (781) 333-1998 for service.'
+      ? 'Your request was not sent. Please call (781) 333-1998 or use the official contact page linked above. Online requests through this form are currently unavailable.'
       : 'Newsletter signup is currently unavailable.';
   });
 });

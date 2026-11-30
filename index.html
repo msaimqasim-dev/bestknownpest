@@ -27,8 +27,8 @@
         <div class="site-header">
           <nav class="utility-nav utility-desktop" aria-label="Quick links">
             <a href="#about">Meet Brendan</a>
-            <a href="https://bestknownpest.com/reviews/">Customer Reviews</a>
-            <span hidden>Watch Our Videos</span>
+            <a href="#reviews">Customer Reviews</a>
+            <a href="#videos">See Brendan in Action</a>
             <a href="#contact">Contact</a>
             <a href="tel:+17813331998" class="call-link">Call (781) 333-1998</a>
           </nav>
@@ -42,8 +42,8 @@
           <nav class="primary-nav" id="primary-nav" aria-label="Primary">
             <div class="utility-nav utility-mobile">
               <a href="#about">Meet Brendan</a>
-              <a href="https://bestknownpest.com/reviews/">Customer Reviews</a>
-              <span hidden>Watch Our Videos</span>
+              <a href="#reviews">Customer Reviews</a>
+              <a href="#videos">See Brendan in Action</a>
               <a href="#contact">Contact</a>
               <a href="tel:+17813331998" class="call-link">Call (781) 333-1998</a>
             </div>
@@ -115,9 +115,10 @@
             <details class="nav-group">
               <summary>Resources</summary>
               <div class="nav-submenu">
-                <span hidden>BK Pest Video Library</span>
-                <span hidden>Pest &amp; Wildlife Identification Guide</span>
-                <span hidden>Pest Prevention Tips</span>
+                <a href="#videos">Field Photos &amp; Videos</a>
+                <a href="#resources">Resource Center</a>
+                <a href="#pest-guide">Pest &amp; Wildlife Identification Guide</a>
+                <a href="https://bestknownpest.com/pest-proofing-your-home-tips-and-tricks/">Pest Prevention Tips</a>
                 <a href="#blog">Blog</a>
                 <a href="#faq">FAQs</a>
               </div>
@@ -140,13 +141,12 @@
           </div>
           <div class="actions">
             <a class="button" href="#contact">Request Service <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></a>
-            <a class="button button-light" href="#videos" hidden>Watch Brendan in Action</a>
+            <a class="button button-light" href="#videos">Watch Brendan in Action</a>
           </div>
           <div class="hero-proof">
             <a class="call-link" href="tel:+17813331998">Call (781) 333-1998</a>
             <button class="hero-video-toggle" type="button" aria-label="Play background video" hidden></button>
-            <!-- Add the text link and Google rating when confirmed. -->
-            <span class="hero-rating" hidden></span>
+            <a href="#reviews">Read Customer Testimonials</a>
           </div>
         </div>
       </div>
@@ -160,13 +160,11 @@
     <main id="main" class="main" tabindex="-1">
       <section class="social-proof panel" aria-label="Why choose Best Known Pest and Wildlife">
         <ul class="proof-items" role="list">
-          <!-- Add confirmed numbers and the Google profile before revealing these items. -->
-          <li hidden><strong>Facebook video views</strong><a href="#videos">Watch Brendan’s featured videos</a></li>
-          <li hidden><strong>Google rating</strong><span>From local reviews</span></li>
           <li><strong>Locally owned and operated</strong><span>Based in Tewksbury</span></li>
           <li><strong>Humane wildlife removal</strong><span>Removal, exclusion and prevention</span></li>
+          <li><strong>Neighborhood Favorite</strong><a href="https://nextdoor.com/pages/best-known-pest-control-boston-ma/">Nextdoor awards, 2021&ndash;2025</a></li>
+          <li><strong>Customer testimonials</strong><a href="#reviews">Read what customers say</a></li>
         </ul>
-        <div class="media-coverage" hidden><h2>As Seen In</h2><ul role="list"></ul></div>
       </section>
 
       <section id="services" aria-labelledby="services-title">
@@ -221,7 +219,7 @@
             <p>Whether it’s a family of raccoons or a mouse problem that won’t quit, you’ll work directly with the person who handles your job from the first call to the final follow-up.</p>
             <div class="actions">
               <a class="button button-dark" href="https://bestknownpest.com/about-us/">Meet Brendan <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></a>
-              <a class="button button-light" href="https://bestknownpest.com/reviews/">Read Customer Reviews</a>
+              <a class="button button-light" href="#reviews">Read Customer Reviews</a>
             </div>
           </div>
           <figure class="owner-photo" data-reveal>
@@ -230,29 +228,42 @@
           </figure>
         </div>
         <ul class="owner-facts" role="list">
-          <li><strong>Owner operated</strong>Direct contact with Brendan</li>
+          <li><strong>Owner Operated</strong>Direct contact with Brendan</li>
           <li><strong>Based in Tewksbury</strong>Serving nearby communities</li>
-          <li hidden><strong>Veteran owned</strong></li>
-          <li hidden><strong>25+ years of experience</strong></li>
+          <li><strong>Veteran Owned &amp; Operated</strong></li>
+          <li><strong>35+ Years of Combined Experience</strong>Across the pest control team</li>
         </ul>
       </section>
 
-      <!-- Add 3-6 approved videos, original thumbnails, titles, service links and a library destination. -->
-      <section class="videos" id="videos" aria-labelledby="videos-title" hidden>
+      <section class="videos" id="videos" aria-labelledby="videos-title">
         <div class="section-heading section-intro">
           <h2 id="videos-title">Watch Brendan in Action</h2>
-          <p>Real jobs, real wildlife and real tips from the field. See how Brendan handles bats, raccoons, rodents and more, and what you can do to keep them out of your home.</p>
+          <p>Real jobs, real wildlife and real tips from the field. Explore Brendan’s field photographs and <a href="https://bestknownpest.com/wp-content/uploads/2022/06/video-output-a0aca5df-9752-437e-9185-8ac5c452a6cb_3.mov-1080p.mp4">watch his raccoon removal video</a>.</p>
         </div>
-        <ul class="video-grid" role="list"></ul>
-        <template id="video-card">
+        <ul class="video-grid" role="list">
           <li class="video-card panel">
-            <!-- Add the approved poster, source, accessible title and caption track before publishing. -->
-            <video controls preload="none" playsinline></video>
-            <h3></h3>
-            <a class="video-service-link"></a>
+            <img class="field-raccoon" src="assets/images/field-raccoon.jpg" alt="A young raccoon held in a protective glove" width="600" height="379" loading="lazy" decoding="async">
+            <h3><span>Field photograph</span>Raccoons inside a laundry-room wall</h3>
+            <p>Brendan documented removing five raccoon kits from a wall cavity in Lynnfield and screening the opening afterward.</p>
+            <a class="video-service-link" href="https://bestknownpest.com/raccoon-removal/">Raccoon Removal and Field Video</a>
           </li>
-        </template>
-        <div class="actions"><a class="button button-dark">Watch All Videos</a></div>
+          <li class="video-card panel">
+            <img class="field-bat" src="assets/images/field-bat.jpg" alt="A bat at the gap between exterior siding and trim" width="1536" height="2048" loading="lazy" decoding="async">
+            <h3><span>Field photograph</span>A bat at an exterior opening</h3>
+            <p>A bat at the trim can reveal an entry point. Brendan checks for other openings and plans exclusion around seasonal restrictions.</p>
+            <a class="video-service-link" href="https://bestknownpest.com/bat-removal/">Explore Bat Removal</a>
+          </li>
+          <li class="video-card panel">
+            <img class="field-nest" src="assets/images/field-nest.jpg" alt="A paper nest attached beneath a painted exterior beam" width="600" height="379" loading="lazy" decoding="async">
+            <h3><span>Field photograph</span>A paper nest on an exterior beam</h3>
+            <p>A paper nest can tuck beneath an exterior structure, close to places people use every day.</p>
+            <a class="video-service-link" href="https://bestknownpest.com/hornet-and-wasp-removal/">Explore Wasp and Hornet Removal</a>
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="button button-dark" href="https://www.facebook.com/100316104661206">Watch Videos on Facebook</a>
+          <a class="button button-light" href="https://bestknownpest.com/gallery/">View the Company Gallery</a>
+        </div>
       </section>
 
       <section class="company" id="how-it-works" aria-labelledby="company-title">
@@ -283,20 +294,45 @@
         </div>
       </section>
 
-      <!-- Add 3-5 approved Google reviews and their source URLs before revealing this section. -->
-      <section class="reviews panel" id="reviews" aria-labelledby="reviews-title" hidden>
+      <section class="reviews panel" id="reviews" aria-labelledby="reviews-title">
         <div class="section-heading section-intro">
-          <h2 id="reviews-title">Your Neighbors Trust BK Pest. Here’s Why.</h2>
-          <p>Real reviews from homeowners and businesses across Middlesex County.</p>
+          <h2 id="reviews-title">Your Neighbors Trust BK Pest. Here&#8217;s Why.</h2>
+          <p>Customer testimonials originally published on the Best Known Pest &amp; Wildlife website.</p>
         </div>
-        <div class="review-grid"></div>
-        <template id="review-card">
+        <div class="review-grid">
           <figure class="testimonial panel">
-            <p class="testimonial-rating"><span class="rating-stars" aria-hidden="true"></span><span class="rating-label"></span></p>
-            <blockquote><p></p></blockquote>
-            <figcaption><strong></strong><span></span></figcaption>
+            <blockquote cite="https://bestknownpest.com/pest-control-company-lexington-ma/"><p>&ldquo;&hellip; install a one-way door and evict the raccoon, and thanks to Brendan our problem has been solved!&rdquo;</p></blockquote>
+            <figcaption>
+              <strong>Maryellen Marini</strong>
+              <span>Raccoon removal</span>
+              <a href="https://bestknownpest.com/pest-control-company-lexington-ma/" aria-label="Read Maryellen Marini&#8217;s testimonial on the original website">Read original testimonial</a>
+            </figcaption>
           </figure>
-        </template>
+          <figure class="testimonial panel">
+            <blockquote cite="https://bestknownpest.com/pest-control-in-wilmington-ma/"><p>&ldquo;&hellip; he got rid of two rather large nests for us.&rdquo;</p></blockquote>
+            <figcaption>
+              <strong>Jane T.</strong>
+              <span>Nest removal</span>
+              <a href="https://bestknownpest.com/pest-control-in-wilmington-ma/" aria-label="Read Jane T&#8217;s testimonial on the original website">Read original testimonial</a>
+            </figcaption>
+          </figure>
+          <figure class="testimonial panel">
+            <blockquote cite="https://bestknownpest.com/exceptional-pest-control-services-in-acton-ma/"><p>&ldquo;&hellip; got rid of my mouse problem that I had for years in one shot, found the entrance points and closed them &hellip;&rdquo;</p></blockquote>
+            <figcaption>
+              <strong>Joyce S.</strong>
+              <span>Mouse removal and entry-point sealing</span>
+              <a href="https://bestknownpest.com/exceptional-pest-control-services-in-acton-ma/" aria-label="Read Joyce S&#8217;s testimonial on the original website">Read original testimonial</a>
+            </figcaption>
+          </figure>
+          <figure class="testimonial panel">
+            <blockquote cite="https://bestknownpest.com/pest-control-in-wilmington-ma/"><p>&ldquo;Best experience possible that continues with the home guard program.&rdquo;</p></blockquote>
+            <figcaption>
+              <strong>John C.</strong>
+              <span>Home Guard Plan</span>
+              <a href="https://bestknownpest.com/pest-control-in-wilmington-ma/" aria-label="Read John C&#8217;s testimonial on the original website">Read original testimonial</a>
+            </figcaption>
+          </figure>
+        </div>
         <div class="actions"><a class="button button-light" href="https://bestknownpest.com/reviews/">Read More Reviews</a></div>
       </section>
 
@@ -315,15 +351,14 @@
         </object>
       </section>
 
-      <section id="resources" aria-labelledby="resources-title">
+      <section id="resources" aria-labelledby="resources-title" tabindex="-1">
         <div class="section-heading section-intro">
           <h2 id="resources-title">Ask the Pest Expert</h2>
           <p>Not sure what you’re dealing with? Brendan’s guides, videos and seasonal tips help you identify the problem and know when it’s time to call.</p>
         </div>
         <ul class="resource-grid" role="list">
-          <!-- Reveal once the guide and tips destinations are approved. -->
-          <li class="resource-card panel" hidden><h3><a>Pest &amp; Wildlife Identification Guide</a></h3></li>
-          <li class="resource-card panel" hidden><h3><a>Pest Prevention Tips</a></h3></li>
+          <li class="resource-card panel"><h3><a href="#pest-guide">Pest &amp; Wildlife Identification Guide <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></a></h3></li>
+          <li class="resource-card panel"><h3><a href="https://bestknownpest.com/pest-proofing-your-home-tips-and-tricks/">Pest Prevention Tips <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></a></h3></li>
           <li class="resource-card panel"><h3><a href="https://bestknownpest.com/blog/">Latest from the Blog <img src="assets/icons/arrow-right.svg" alt="" width="18" height="18"></a></h3></li>
         </ul>
         <div class="blog-grid" id="blog">
@@ -355,7 +390,50 @@
             </a>
           </article>
         </div>
-        <div class="actions resource-actions" hidden><a class="button button-dark">Visit the Resource Center</a></div>
+        <section class="pest-guide" id="pest-guide" aria-labelledby="pest-guide-title">
+          <h3 id="pest-guide-title">Pest &amp; Wildlife Identification Guide</h3>
+          <p>Compare what you notice around your property with these common signs.</p>
+          <ul class="guide-grid" role="list">
+            <li class="guide-card panel">
+              <h4>Ants and carpenter ants</h4>
+              <p>Recurring ants around food or fine, sawdust-like debris near damp wood can point to an ant problem.</p>
+              <a href="https://bestknownpest.com/ant-extermination/">Ant control</a>
+            </li>
+            <li class="guide-card panel">
+              <h4>Mice and rats</h4>
+              <p>Look for droppings around cabinets and stored food or gnaw marks on packaging and wiring.</p>
+              <a href="https://bestknownpest.com/rodent-control/">Rodent control</a>
+            </li>
+            <li class="guide-card panel">
+              <h4>Wasps and hornets</h4>
+              <p>Repeated insect traffic around an eave or a visible paper nest can indicate active nesting nearby.</p>
+              <a href="https://bestknownpest.com/hornet-and-wasp-removal/">Wasp and hornet removal</a>
+            </li>
+            <li class="guide-card panel">
+              <h4>Bats</h4>
+              <p>Bats leaving a roofline gap around dusk may be roosting inside. An inspection can help confirm where they are entering.</p>
+              <a href="https://bestknownpest.com/bat-removal/">Bat removal</a>
+            </li>
+            <li class="guide-card panel">
+              <h4>Raccoons</h4>
+              <p>Heavy movement in the attic at night, disturbed vents, or damage along the roofline can point to raccoon activity.</p>
+              <a href="https://bestknownpest.com/raccoon-removal/">Raccoon removal</a>
+            </li>
+            <li class="guide-card panel">
+              <h4>Squirrels</h4>
+              <p>Daytime scampering overhead and chewed openings near roof edges can be signs squirrels are getting inside.</p>
+              <a href="https://bestknownpest.com/squirrel-removal/">Squirrel removal</a>
+            </li>
+            <li class="guide-card panel">
+              <h4>Skunks</h4>
+              <p>A strong skunk odor, fresh digging in the lawn, or disturbed ground under a porch or barn can point to skunk activity.</p>
+              <a href="https://bestknownpest.com/skunk-removal/">Skunk removal</a>
+            </li>
+          </ul>
+        </section>
+        <div class="actions resource-actions">
+          <a class="button button-dark" href="#resources">Visit the Resource Center</a>
+        </div>
       </section>
 
       <section class="faq" id="faq" aria-labelledby="faq-title">
@@ -385,11 +463,22 @@
             <summary>How soon will I see results after treatment?</summary>
             <div class="faq-answer"><p>Timing depends on the pest, infestation, and treatment. <a href="#contact">Ask Brendan</a> what to expect for your situation.</p></div>
           </details>
-          <!-- Publish these once the client approves the answers. -->
-          <details name="pest-faq" hidden><summary>Do you remove bats humanely?</summary></details>
-          <details name="pest-faq" hidden><summary>What is exclusion, and why does it matter after removal?</summary></details>
-          <details name="pest-faq" hidden><summary>What’s included in a Homeguard Plan?</summary></details>
-          <details name="pest-faq" hidden><summary>Do you work with businesses as well as homes?</summary></details>
+          <details name="pest-faq">
+            <summary>Do you remove bats humanely?</summary>
+            <div class="faq-answer"><p>Yes. We provide humane bat removal and exclusion services. Brendan assesses the property and determines an appropriate removal approach based on bat activity and seasonal restrictions.</p></div>
+          </details>
+          <details name="pest-faq">
+            <summary>What is exclusion, and why does it matter after removal?</summary>
+            <div class="faq-answer"><p>Exclusion involves identifying and sealing the openings that pests and wildlife use to enter your property. It helps prevent recurring problems by addressing how animals get inside rather than focusing only on removal.</p></div>
+          </details>
+          <details name="pest-faq">
+            <summary>What&#8217;s included in a Homeguard Plan?</summary>
+            <div class="faq-answer"><p>Our annual Home Guard Plan includes spring and fall inspections and treatments, additional visits for covered pests when needed, and recommendations for long-term pest prevention.</p></div>
+          </details>
+          <details name="pest-faq">
+            <summary>Do you work with businesses as well as homes?</summary>
+            <div class="faq-answer"><p>Yes. Best Known Pest &amp; Wildlife provides pest-control services for homeowners and commercial properties, including multifamily buildings and food establishments.</p></div>
+          </details>
         </div>
       </section>
 
@@ -404,7 +493,7 @@
             <input type="hidden" name="form-name" value="service-request">
             <p hidden><label>Leave this field empty <input name="bot-field"></label></p>
             <div class="form-heading"><h3>Request service</h3><p>* Required fields</p></div>
-            <p class="form-availability" id="form-availability">Online requests are currently unavailable. Please call <a href="tel:+17813331998">(781) 333-1998</a> for service.</p>
+            <p class="form-availability" id="form-availability">Online requests through this form are currently unavailable. Please call <a href="tel:+17813331998">(781) 333-1998</a> or <a href="https://bestknownpest.com/contact-us/">use the official contact page</a>.</p>
             <div class="form-fields">
               <div class="field"><label for="first-name">First Name *</label><input id="first-name" name="first-name" autocomplete="given-name" placeholder="Your first name" maxlength="100" required></div>
               <div class="field"><label for="last-name">Last Name *</label><input id="last-name" name="last-name" autocomplete="family-name" placeholder="Your last name" maxlength="100" required></div>
@@ -418,7 +507,7 @@
                   <option>Ants</option><option>Mice or rats</option><option>Termites</option><option>Hornets or wasps</option><option>Wildlife</option><option>Bats</option><option>Skunks</option><option>Raccoons or squirrels</option><option>Wood destroying insect inspection</option><option>Other</option><option>Not sure</option>
                 </select>
               </div>
-              <div class="field field-wide"><label for="inspection-date">Preferred inspection date (optional)</label><input id="inspection-date" name="inspection-date" type="date" aria-describedby="inspection-date-note"><p class="field-note" id="inspection-date-note">Brendan will confirm availability when he follows up.</p></div>
+              <div class="field field-wide"><label for="inspection-date">Preferred inspection date (optional)</label><input id="inspection-date" name="inspection-date" type="date" aria-describedby="inspection-date-note"><p class="field-note" id="inspection-date-note">Confirm your preferred date with Brendan when you call or use the official contact page.</p></div>
               <div class="field field-wide"><label for="details">Questions / More Details</label><textarea id="details" name="details" rows="4" maxlength="3000" placeholder="Tell us about the pest issue and where you’ve noticed it."></textarea></div>
             </div>
             <div class="actions form-actions">
@@ -445,7 +534,7 @@
             </div>
             <div class="contact-note">
               <h4>Not sure which pest it is?</h4>
-              <p>Select “Not sure” and describe what you’ve seen. We’ll help you find the next step.</p>
+              <p>Call Brendan and describe what you’ve seen. He’ll help you find the next step.</p>
             </div>
           </aside>
         </div>
@@ -488,7 +577,7 @@
           <h3>Company</h3>
           <ul>
             <li><a href="#about">Meet Brendan</a></li>
-            <li><a href="https://bestknownpest.com/reviews/">Customer Reviews</a></li>
+            <li><a href="#reviews">Customer Reviews</a></li>
             <li><a href="#service-area">Service Areas</a></li>
             <li><a href="#faq">Frequently Asked Questions</a></li>
           </ul>

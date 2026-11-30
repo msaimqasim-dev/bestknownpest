@@ -263,7 +263,6 @@ ul { padding: 0; margin: 0; list-style: none; }
 .proof-items li:nth-child(n + 2 of :not([hidden])) { border-inline-start: 1px solid var(--line); }
 .proof-items strong { font-weight: 700; }
 .proof-items span, .proof-items a { color: var(--muted); font-size: var(--text-small); }
-.media-coverage { margin-top: 1.25rem; }
 
 .service-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--card-gap); }
 .service-card {
@@ -340,7 +339,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 .owner-photo span { color: var(--muted); font-size: var(--text-small); }
 .owner-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .65rem 1.4rem;
   padding-block-start: var(--card-gap);
   border-top: 1px solid var(--line);
@@ -455,33 +454,40 @@ ul { padding: 0; margin: 0; list-style: none; }
 .faq details[open] summary::after { color: var(--paper); background-color: var(--brand-dark); }
 .faq details p { max-width: 67ch; padding: 0 1rem 1rem; color: var(--muted); }
 
-.video-grid, .review-grid, .resource-grid, .blog-grid {
+.video-grid, .review-grid, .resource-grid, .guide-grid, .blog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: clamp(1rem, 2vw, 1.75rem);
 }
-.video-grid, .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.video-grid, .resource-grid, .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .video-card, .testimonial { display: grid; align-content: start; gap: .75rem; padding: var(--card-pad); }
-.video-card { grid-template-rows: auto auto 1fr; background: var(--paper); }
+.video-card { grid-template-rows: auto auto 1fr auto; background: var(--paper); }
+.video-card h3 span { display: block; margin-bottom: .35rem; color: var(--muted); font-size: var(--text-small); font-weight: 600; letter-spacing: 0; }
+.video-card p { color: var(--muted); }
+.video-card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-small); }
+.video-card .field-bat { object-position: center 36%; }
 .video-service-link { align-self: end; font-weight: 650; }
-.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-small); background: var(--ink); }
 .videos .actions, .reviews .actions, .resource-actions { margin-top: 1.25rem; }
 .reviews { padding: var(--panel-pad); color: var(--paper); background: var(--ink); }
 .reviews .section-intro p { color: var(--paper); }
-.testimonial { grid-template-rows: auto 1fr auto; color: var(--ink); background: var(--paper); }
-.testimonial figcaption { padding-top: .75rem; border-top: 1px solid var(--line); }
-.testimonial-rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; color: var(--brand-link); font-weight: 700; }
-.rating-stars { letter-spacing: .1em; }
-.testimonial figcaption { display: grid; gap: .1rem; }
-.testimonial figcaption span { color: var(--muted); font-size: var(--text-small); }
+.testimonial { grid-template-rows: 1fr auto; color: var(--ink); background: var(--paper); }
+.testimonial blockquote { max-width: 48ch; font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.testimonial figcaption { display: grid; gap: .2rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+.testimonial figcaption span, .testimonial figcaption a { font-size: var(--text-small); }
+.testimonial figcaption span { color: var(--muted); }
+.testimonial :focus-visible { outline-color: #1667ac; }
 
 .resource-grid { margin-bottom: var(--card-gap); }
-.resource-grid:not(:has(> :nth-child(2 of :not([hidden])))) { grid-template-columns: fit-content(100%); }
 .resource-card { background: var(--surface); }
 .resource-card a:is(:hover, :focus-visible) { background: var(--blush); }
 .resource-card a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: .625rem .85rem; border-radius: inherit; }
 .resource-card h3 { font-size: var(--text-secondary); }
 .resource-card a img { flex: 0 0 18px; padding: 3px; border-radius: 50%; background: var(--brand-dark); }
+.pest-guide { margin-top: var(--section-heading-gap); padding: var(--card-pad); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.pest-guide > p { margin: .4rem 0 1rem; color: var(--muted); }
+.guide-card { display: grid; grid-template-rows: auto 1fr auto; gap: .45rem; padding: 1rem; background: var(--paper); }
+.guide-card p { color: var(--muted); font-size: var(--text-secondary); }
+.guide-card a { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-small); font-weight: 700; }
 .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap); }
 .blog-card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .blog-card:hover, .blog-card:focus-within { border-color: var(--brand-line); }
